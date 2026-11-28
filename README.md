@@ -45,7 +45,7 @@ All transformations were performed on a dedicated staging copy (`ret_sales`) cre
    - Imputed those missing unit prices using `total_spent / quantity`.
 4. **SKU Pattern Discovery & Reconstruction of Missing `item` Values:**
    - Investigated missing values in `item` (`IS NULL` or `''`) and analyzed the naming structure (`Item_<tier>_<CATEGORY_CODE>`, e.g., `Item_10_PAT`, `Item_17_MILK`).
-   - Discovered that each numeric tier maps linearly to `price_per_unit` across every product category via the pricing progression $\text{tier} = \frac{\text{price\_per\_unit} - 3.5}{1.5}$.
+   - Discovered that each numeric tier maps linearly to `price_per_unit` across every product category via the pricing progression `(price_per_unit - 3.5) / 1.5`.
    - Reconstructed missing `item` codes by combining the derived price tier with category-specific suffix mappings (`CEA`, `EHE`, `FOOD`, `MILK`, and 3-letter uppercase prefixes for single-word categories).
 5. **Handling Missing Values in `discount_applied`:**
    - Prevented silent boolean coercion on import by storing `discount_applied` as text during ingestion so blank CSV cells were preserved as `NULL` rather than defaulted to `False`.
